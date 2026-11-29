@@ -318,7 +318,7 @@
         <div class="section-head">
           <div class="eyebrow">The portfolio</div>
           <h2>A wider view of what we're building.</h2>
-          <p>Explore the portfolio by business area. The register deliberately separates documented destinations, development work, internal capabilities and planned offerings. A listing is not a claim that every feature or transaction is live.</p>
+          <p>Explore the portfolio by business area. The register separates documented destinations, development work, planned offerings and distinct businesses. A listing is not a claim that every feature or transaction is live, that every venture is legally owned by one entity, or that every project is consolidated for investment purposes.</p>
         </div>
         <div class="portfolio-toolbar">
           <input class="search-box" id="portfolio-search" type="search" placeholder="Search products, brands and ventures…" aria-label="Search the portfolio">
@@ -336,7 +336,7 @@
         <div class="catalog-meta"><span id="portfolio-count" aria-live="polite">Portfolio directory</span><span>Stage labels are intentionally conservative.</span></div>
         <div class="product-grid" id="product-grid"></div>
         <div class="empty-state" id="empty-state">No matching portfolio entries. Try another search.</div>
-        <div class="portfolio-note"><strong>Portfolio integrity:</strong> Client work, third-party tools, private operating workspaces and unapproved or unclassified concepts are not represented as Calitoy-owned public products. Restricted creative works are shown only at the level authorized for public disclosure.</div>
+        <div class="portfolio-note"><strong>Portfolio integrity:</strong> Client work, third-party tools, private operating workspaces, founder-restricted projects and unclassified concepts are not represented as Calitoy-owned public products. Separate businesses retain their legal and operational boundaries. Restricted creative works are shown only at the level authorized for public disclosure.</div>
       </div>
     </section>
 
@@ -426,19 +426,19 @@
       <div class="footer-links">
         <a href="#top">Back to top ↑</a>
         <a href="https://josephcalitoy.com/" target="_blank" rel="noopener noreferrer">Contact</a>
+        <a href="privacy.html">Privacy</a>
       </div>
     </div>
   </footer>
 
   <script>
     const products = [
-      {name:"Calitoy Core",category:"software",description:"Executive operating system for missions, work records and accountable execution.",stage:"Production documented",url:"https://calitoycore.com/"},
-      {name:"CALQ / Overseer",category:"software",description:"Strategic review, venture evaluation, decision memory and founder approvals. Presented as an internal operating capability, not a public standalone service.",stage:"Internal capability"},
-      {name:"COO / Founder Command Center",category:"software",description:"Portfolio coordination, execution tracking and outcome review across ventures.",stage:"Internal capability"},
-      {name:"Deliver.ip",category:"software",description:"Merchant-owned ordering websites and store operations, including catalogs, hours, incoming orders and payment workflows.",stage:"Domain verified · operations validation pending",url:"https://delive.rip"},
+      {name:"Calitoy Core",category:"software",description:"Executive operating system for missions, work records and accountable execution.",stage:"Production URL documented · live verification pending",url:"https://calitoycore.com/"},
+      {name:"Proprietary Venture Operations",category:"software",description:"Internal decision support, planning, execution and oversight practices designed to help the portfolio operate with accountability. Technical architecture remains private.",stage:"Internal capability · not a public product"},
+      {name:"Deliver.ip",category:"software",description:"Merchant-owned ordering websites and store operations: product catalogs, hours, incoming orders, financial summaries and Stripe Connect onboarding. Uber Direct dispatch is not yet configured.",stage:"Domain and HTTPS verified · payment activation pending",url:"https://delive.rip"},
       {name:"Calitoy Content",category:"software",description:"SEO intelligence and content operations for businesses and brands.",stage:"Product documented · runtime recheck",url:"https://content.calitoy.com/"},
-      {name:"Calitoy Clone — Verified Self Clone (VSC)",category:"software",description:"A verified self-representation designed to help people protect their image online while promoting their business and selling their own products. Consent, identity verification, revocation and misuse prevention are core requirements.",stage:"Build / launch verification pending",url:"https://clone.calitoy.com/"},
-      {name:"Tarosyn",category:"software",description:"A distinct consumer app for tarot, astrology, reflection and community, with its own brand and product experience.",stage:"Portfolio product · release work ongoing",url:"https://tarosyn.com/"},
+      {name:"Calitoy Clone — Verified Self Clone (VSC)",category:"software",description:"Protect your image online. Use a verified self-clone to advertise your business and sell your own products, with identity verification, explicit consent, revocable permissions and safeguards against unauthorized use.",stage:"Product vision · safeguards and enforcement require verification",url:"https://clone.calitoy.com/"},
+      {name:"Tarosyn",category:"software",description:"A distinct consumer app for tarot, astrology, reflection and community. It retains its own brand, company and operating boundaries; it is shown for ecosystem context and is not represented as a consolidated Calitoy asset.",stage:"Separate operating business · not consolidated",url:"https://tarosyn.com/"},
       {name:"Calitoy Stamp",category:"creator",description:"An artist-focused product family for creator websites, music tools, visual production and merchandise workflows.",stage:"Product family documented",url:"https://stamp.calitoy.com/"},
       {name:"Stamp Website Creator",category:"creator",description:"Artist website creation with local preview and downloadable output. The documented flow does not itself publish a site or create accounts and subscriptions.",stage:"Preview / download workflow",url:"https://stamp.calitoy.com/#artist-setup"},
       {name:"StemForge",category:"creator",description:"Standalone music stem-processing offering for creators and producers.",stage:"In development · endpoint unresolved"},
@@ -485,6 +485,7 @@
       {name:"Pause. Don't Kill Yourself — 727 Things You HAVE to Do First",category:"ip",description:"Published-book project with a documented Kindle listing; current listing availability has not been reverified.",stage:"Listing documented · availability recheck",url:"https://www.amazon.com/dp/B0HQ5KVQDW"},
       {name:"Spider",category:"ip",description:"Original story and graphic-novel project.",stage:"Development · release state unresolved"},
       {name:"Sammy, the Trashy Treasure",category:"ip",description:"Original creative production with story, script, audio and animation development.",stage:"Private development · no public release"},
+      {name:"Veteran Wellbeing — Original Book Project",category:"ip",description:"An original writing project focused on veteran wellbeing. Manuscript and editorial materials remain private.",stage:"Private development · not released"},
       {name:"Joseph Calitoy — Author",category:"ip",description:"Author portfolio and literary access point.",stage:"Author doorway documented",url:"https://author.calitoy.com/"},
       {name:"Joseph Calitoy — Consulting & Fractional Leadership",category:"services",description:"AI and technology consulting, digital security, founder and board advisory, acquisition strategy and emerging-technology strategy.",stage:"Public services page observed",url:"https://josephcalitoy.com/"},
       {name:"Website & Application Services",category:"services",description:"Website, commerce, mobile application and ongoing digital-product services.",stage:"Service offering documented",url:"https://josephcalitoy.com/"},
