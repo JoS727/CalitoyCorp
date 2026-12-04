@@ -1,571 +1,452 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090a0b">
-  <meta name="description" content="Calitoy is a founder-led portfolio building across AI-native software, creator infrastructure, commerce, media and original intellectual property.">
-  <meta name="referrer" content="no-referrer">
-  <title>Calitoy — Build What Matters. Own What You Create.</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CalitoyCorp | Portfolio of Brands</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: dark;
-      --ink: #090a0b;
-      --panel: #111416;
-      --panel-2: #171b1d;
-      --line: rgba(255,255,255,.11);
-      --text: #f3f0e9;
-      --muted: #a6aaa7;
-      --gold: #d6b36b;
-      --magenta: #d56a9b;
-      --emerald: #52c4a0;
-      --max: 1220px;
-      --radius: 20px;
+      --black: #0A0A0A;
+      --white: #FFFFFF;
+      --gold: #C9A227;
+      --grey: #1A1A1A;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
     body {
-      margin: 0;
-      background:
-        radial-gradient(ellipse at 12% 8%, rgba(213,106,155,.11), transparent 34rem),
-        radial-gradient(ellipse at 88% 19%, rgba(82,196,160,.09), transparent 32rem),
-        var(--ink);
-      color: var(--text);
-      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      -webkit-font-smoothing: antialiased;
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.6;
     }
-    a { color: inherit; }
-    a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-    .wrap { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
-    .eyebrow {
-      color: var(--gold); font-size: .72rem; font-weight: 800; letter-spacing: .2em;
+    
+    /* Header */
+    .header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      border: 2px solid var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.875rem;
+    }
+    
+    .nav {
+      display: flex;
+      gap: 2rem;
+    }
+    
+    .nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    
+    .nav a:hover { color: var(--gold); }
+    
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem;
+      background: linear-gradient(180deg, var(--black) 0%, var(--grey) 100%);
+    }
+    
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    
+    .hero-tagline {
+      font-size: 1.25rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 3rem;
+      max-width: 600px;
+    }
+    
+    .hero-stats {
+      display: flex;
+      gap: 4rem;
+      margin-bottom: 3rem;
+    }
+    
+    .stat {
+      text-align: center;
+    }
+    
+    .stat-value {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    
+    .stat-label {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.6);
       text-transform: uppercase;
+      letter-spacing: 2px;
     }
-    .site-header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(9,10,11,.88); backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--line);
+    
+    /* Brands Grid */
+    .brands {
+      padding: 6rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
     }
-    .nav-row { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand {
-      display: inline-flex; align-items: center; gap: 12px; text-decoration: none;
-      font-weight: 900; letter-spacing: .13em; font-size: 1.05rem;
+    
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
     }
-    .brand-mark {
-      width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%;
-      border: 1px solid rgba(214,179,107,.7); color: var(--gold);
-      box-shadow: inset 0 0 22px rgba(214,179,107,.09), 0 0 24px rgba(214,179,107,.08);
-      font-family: Georgia, serif; font-size: 1.4rem;
+    
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      margin-bottom: 1rem;
     }
-    .nav-links { display: flex; align-items: center; gap: 26px; }
-    .nav-links a { color: var(--muted); font-size: .83rem; text-decoration: none; transition: color .2s; }
-    .nav-links a:hover { color: var(--text); }
-    .nav-cta, .button {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      min-height: 46px; padding: 0 18px; border-radius: 999px;
-      background: var(--gold); color: #15130e; text-decoration: none; font-size: .82rem;
-      font-weight: 850; border: 1px solid var(--gold); transition: transform .2s, filter .2s;
+    
+    .section-header p {
+      color: rgba(255,255,255,0.6);
     }
-    .nav-cta:hover, .button:hover { transform: translateY(-2px); filter: brightness(1.06); }
-    .button.secondary { background: transparent; color: var(--text); border-color: var(--line); }
-    .hero { position: relative; overflow: hidden; padding: 116px 0 100px; }
-    .hero::before, .hero::after {
-      content: ""; position: absolute; pointer-events: none; border-radius: 50%; filter: blur(1px);
+    
+    .brands-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 2rem;
     }
-    .hero::before {
-      width: 560px; height: 560px; right: -130px; top: 0;
-      border: 1px solid rgba(214,179,107,.12);
-      box-shadow: 0 0 0 55px rgba(214,179,107,.025), 0 0 0 110px rgba(213,106,155,.025), 0 0 0 165px rgba(82,196,160,.02);
+    
+    .brand-card {
+      background: var(--grey);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s;
+      cursor: pointer;
     }
-    .hero::after {
-      width: 320px; height: 320px; right: -10px; top: 120px;
-      background: radial-gradient(circle, rgba(214,179,107,.12), rgba(213,106,155,.035) 48%, transparent 70%);
+    
+    .brand-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
     }
-    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 70px; }
-    h1 {
-      max-width: 790px; margin: 18px 0 22px; font-size: clamp(3.2rem, 7vw, 6.4rem);
-      line-height: .99; letter-spacing: -.065em; font-weight: 850;
+    
+    .brand-header {
+      padding: 2rem;
+      position: relative;
     }
-    h1 em { color: var(--gold); font-family: Georgia, serif; font-weight: 500; letter-spacing: -.055em; }
-    .hero-copy { max-width: 670px; color: #c2c3be; font-size: clamp(1.04rem, 1.7vw, 1.24rem); }
-    .hero-copy strong { color: var(--text); font-weight: 650; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-    .hero-note { color: var(--muted); font-size: .78rem; margin-top: 22px; }
-    .orbit {
-      min-height: 410px; position: relative; display: grid; place-items: center;
-      border: 1px solid rgba(255,255,255,.08); border-radius: 50%;
-      background: radial-gradient(circle, rgba(214,179,107,.08), rgba(17,20,22,.15) 45%, transparent 70%);
+    
+    .brand-header.lovelouder { background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); }
+    .brand-header.kurced { background: linear-gradient(135deg, #2d1b4e 0%, #1a1a1a 100%); }
+    .brand-header.tarosyn { background: linear-gradient(135deg, #1a1a2e 0%, #2d1b4e 100%); }
+    .brand-header.wickedyouth { background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); }
+    .brand-header.endof8 { background: linear-gradient(135deg, #1a1a1a 0%, #2d3436 100%); }
+    
+    .brand-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
     }
-    .orbit::before, .orbit::after {
-      content: ""; position: absolute; border: 1px solid rgba(214,179,107,.19); border-radius: 50%;
-      width: 76%; height: 76%; transform: rotate(-24deg) scaleY(.55);
+    
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
     }
-    .orbit::after { width: 92%; height: 92%; transform: rotate(36deg) scaleY(.52); border-color: rgba(82,196,160,.18); }
-    .orbit-core {
-      position: relative; z-index: 2; width: 150px; height: 150px; display: grid; place-items: center;
-      border-radius: 50%; background: linear-gradient(145deg, #1d2020, #0d0f10);
-      border: 1px solid rgba(214,179,107,.6); box-shadow: 0 0 70px rgba(214,179,107,.12);
-      color: var(--gold); font: 800 1.1rem Georgia, serif; letter-spacing: .18em;
+    
+    .brand-tagline {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.6);
     }
-    .orbit-node {
-      position: absolute; z-index: 3; min-width: 112px; padding: 10px 13px; text-align: center;
-      border: 1px solid var(--line); border-radius: 999px; background: rgba(17,20,22,.92);
-      color: #d6d7d2; font-size: .72rem; font-weight: 750; letter-spacing: .04em;
-      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    
+    .brand-content {
+      padding: 1.5rem 2rem;
     }
-    .node-a { top: 8%; left: 36%; border-color: rgba(214,179,107,.4); }
-    .node-b { right: 0; top: 40%; border-color: rgba(213,106,155,.4); }
-    .node-c { bottom: 12%; right: 22%; border-color: rgba(82,196,160,.4); }
-    .node-d { bottom: 18%; left: 0; border-color: rgba(214,179,107,.3); }
-    .node-e { top: 30%; left: 0; border-color: rgba(82,196,160,.3); }
-    .signal { height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: .5; }
-    .signal-band { border-block: 1px solid var(--line); background: rgba(255,255,255,.018); }
-    .signal-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 28px; padding: 17px 0; color: #c4c3bd; font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-    .signal-inner span::before { content: "✳"; color: var(--gold); margin-right: 10px; }
-    section { padding: 100px 0; }
-    .section-head { max-width: 760px; margin-bottom: 42px; }
-    h2 { margin: 12px 0 16px; font-size: clamp(2.1rem, 4vw, 3.7rem); line-height: 1.08; letter-spacing: -.045em; }
-    .section-head p { margin: 0; color: var(--muted); max-width: 700px; font-size: 1.02rem; }
-    .thesis-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-    .thesis-card {
-      min-height: 210px; padding: 23px; border: 1px solid var(--line); border-radius: var(--radius);
-      background: linear-gradient(155deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+    
+    .brand-stats {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1rem;
     }
-    .thesis-card .number { color: var(--gold); font: 1.2rem Georgia, serif; }
-    .thesis-card h3 { margin: 28px 0 8px; font-size: 1rem; }
-    .thesis-card p { color: var(--muted); font-size: .84rem; margin: 0; }
-    .portfolio-section { background: linear-gradient(180deg, transparent, rgba(255,255,255,.025), transparent); }
-    .portfolio-toolbar { display: grid; grid-template-columns: minmax(220px,1fr) auto; gap: 18px; align-items: center; margin-bottom: 20px; }
-    .search-box {
-      width: 100%; min-height: 48px; padding: 0 16px; border: 1px solid var(--line);
-      border-radius: 12px; color: var(--text); background: #101315; font: inherit;
+    
+    .brand-stat {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.5);
     }
-    .filters { display: flex; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
-    .filter {
-      border: 1px solid var(--line); color: var(--muted); background: transparent;
-      border-radius: 999px; padding: 9px 12px; font-size: .72rem; font-weight: 750; cursor: pointer;
+    
+    .brand-stat span {
+      color: var(--white);
+      font-weight: 600;
     }
-    .filter[aria-pressed="true"] { color: var(--ink); background: var(--gold); border-color: var(--gold); }
-    .catalog-meta { display: flex; justify-content: space-between; gap: 16px; margin: 0 0 18px; color: var(--muted); font-size: .75rem; }
-    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .product-card {
-      min-height: 212px; padding: 22px; border: 1px solid var(--line); border-radius: 16px;
-      background: rgba(17,20,22,.82); display: flex; flex-direction: column; transition: border-color .2s, transform .2s;
+    
+    .brand-products {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
     }
-    .product-card:hover { transform: translateY(-3px); border-color: rgba(214,179,107,.42); }
-    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .product-category { color: var(--gold); font-size: .65rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
-    .stage {
-      max-width: 52%; color: #b9c0bb; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.08);
-      border-radius: 999px; padding: 4px 8px; font-size: .61rem; line-height: 1.3; text-align: right;
+    
+    .product-tag {
+      padding: 0.25rem 0.5rem;
+      background: rgba(255,255,255,0.1);
+      border-radius: 4px;
+      font-size: 0.75rem;
     }
-    .product-card h3 { margin: 19px 0 8px; font-size: 1.08rem; line-height: 1.3; letter-spacing: -.02em; }
-    .product-card p { margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.55; }
-    .card-link { display: inline-flex; gap: 7px; align-items: center; margin-top: auto; padding-top: 17px; color: var(--gold); font-size: .75rem; font-weight: 800; text-decoration: none; }
-    .card-link:hover { text-decoration: underline; }
-    .empty-state { display: none; padding: 35px; text-align: center; border: 1px dashed var(--line); border-radius: 16px; color: var(--muted); }
-    .portfolio-note { margin-top: 22px; padding: 18px 20px; border-left: 2px solid var(--gold); background: rgba(214,179,107,.055); color: #c4c4be; font-size: .82rem; }
-    .flywheel { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; counter-reset: step; }
-    .flywheel-card {
-      position: relative; padding: 26px 22px; border-top: 1px solid rgba(214,179,107,.6);
-      background: linear-gradient(180deg, rgba(214,179,107,.055), transparent 80%);
+    
+    .visit-btn {
+      display: block;
+      width: 100%;
+      padding: 1rem;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--white);
+      text-align: center;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: all 0.3s;
     }
-    .flywheel-card::before { counter-increment: step; content: "0" counter(step); color: var(--gold); font: 1.1rem Georgia,serif; }
-    .flywheel-card h3 { margin: 25px 0 8px; font-size: 1rem; }
-    .flywheel-card p { margin: 0; color: var(--muted); font-size: .84rem; }
-    .revenue-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; margin-top: 28px; }
-    .revenue-item { padding: 17px; border: 1px solid var(--line); border-radius: 13px; color: #d6d6d0; font-size: .82rem; }
-    .revenue-item span { display: block; color: var(--emerald); font-size: .65rem; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 8px; }
-    .privacy-panel {
-      display: grid; grid-template-columns: .8fr 1.2fr; gap: 42px; padding: 38px;
-      border: 1px solid rgba(82,196,160,.25); border-radius: 24px;
-      background: radial-gradient(circle at 0 0, rgba(82,196,160,.08), transparent 45%), #101415;
+    
+    .visit-btn:hover {
+      background: var(--gold);
+      color: var(--black);
+      border-color: var(--gold);
     }
-    .privacy-panel h2 { margin-top: 0; }
-    .privacy-list { display: grid; grid-template-columns: repeat(2,1fr); gap: 13px; align-content: center; }
-    .privacy-item { display: flex; gap: 11px; color: #c5cbc6; font-size: .84rem; }
-    .privacy-item b { color: var(--emerald); font-size: 1rem; }
-    .founder { display: grid; grid-template-columns: .65fr 1.35fr; gap: 48px; align-items: center; }
-    .founder-mark {
-      min-height: 300px; border: 1px solid rgba(214,179,107,.25); border-radius: 22px;
-      display: grid; place-items: center; background:
-        radial-gradient(circle at 50% 45%, rgba(214,179,107,.15), transparent 46%),
-        linear-gradient(135deg, rgba(213,106,155,.08), rgba(82,196,160,.07));
+    
+    /* Admin Link */
+    .admin-bar {
+      background: var(--grey);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 1rem 2rem;
+      text-align: center;
     }
-    .founder-mark span { font: 7rem Georgia,serif; color: var(--gold); text-shadow: 0 0 60px rgba(214,179,107,.25); }
-    .founder-copy p { color: var(--muted); max-width: 700px; }
-    .founder-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 22px; }
-    .founder-links a { color: var(--gold); font-size: .82rem; font-weight: 800; text-decoration: none; }
-    .investor {
-      padding: 72px 0; background: linear-gradient(110deg, rgba(214,179,107,.11), rgba(213,106,155,.055) 55%, rgba(82,196,160,.08));
-      border-block: 1px solid var(--line);
+    
+    .admin-bar a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
     }
-    .investor-inner { display: grid; grid-template-columns: 1fr auto; gap: 35px; align-items: center; }
-    .investor h2 { max-width: 750px; }
-    .investor p { color: #c4c4be; max-width: 700px; margin-bottom: 0; }
-    footer { padding: 38px 0 45px; color: var(--muted); font-size: .75rem; }
-    .footer-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 25px; }
-    .footer-brand { color: var(--text); font-weight: 900; letter-spacing: .16em; }
-    .footer-note { max-width: 650px; }
-    .footer-note p { margin: 8px 0; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 15px; }
-    .footer-links a { color: var(--muted); text-decoration: none; }
-    .footer-links a:hover { color: var(--gold); }
-    @media (max-width: 980px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 45px; }
-      .orbit { width: min(500px,100%); margin: 0 auto; }
-      .thesis-grid { grid-template-columns: repeat(2,1fr); }
-      .product-grid { grid-template-columns: repeat(2,1fr); }
-      .flywheel { grid-template-columns: repeat(2,1fr); }
-      .revenue-grid { grid-template-columns: repeat(3,1fr); }
-      .privacy-panel { grid-template-columns: 1fr; gap: 20px; }
-      .founder { grid-template-columns: 1fr; }
-      .founder-mark { min-height: 220px; }
+    
+    .admin-bar a:hover {
+      text-decoration: underline;
     }
-    @media (max-width: 700px) {
-      .wrap { width: min(var(--max), calc(100% - 30px)); }
-      .nav-row { min-height: 66px; }
-      .nav-links { display: none; }
-      .nav-cta { min-height: 40px; padding-inline: 13px; font-size: .72rem; }
-      .hero { padding: 78px 0 66px; }
-      .hero-grid { gap: 32px; }
-      .orbit { min-height: 320px; }
-      .orbit-core { width: 118px; height: 118px; font-size: .95rem; }
-      .orbit-node { min-width: 90px; font-size: .62rem; padding: 8px 9px; }
-      section { padding: 72px 0; }
-      .thesis-grid, .product-grid, .flywheel, .privacy-list { grid-template-columns: 1fr; }
-      .thesis-card { min-height: 170px; }
-      .portfolio-toolbar { grid-template-columns: 1fr; }
-      .filters { justify-content: flex-start; }
-      .catalog-meta { flex-direction: column; gap: 4px; }
-      .revenue-grid { grid-template-columns: repeat(2,1fr); }
-      .privacy-panel { padding: 24px; }
-      .investor-inner { grid-template-columns: 1fr; }
-      .footer-row { flex-direction: column; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.5rem; }
+      .hero-stats { flex-direction: column; gap: 2rem; }
+      .brands-grid { grid-template-columns: 1fr; }
+      .nav { display: none; }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap nav-row">
-      <a class="brand" href="#top" aria-label="Calitoy home"><span class="brand-mark">C</span><span>CALITOY</span></a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#thesis">Vision</a>
-        <a href="#portfolio">Portfolio</a>
-        <a href="#model">Business model</a>
-        <a href="#privacy">Privacy</a>
-        <a href="#founder">Founder</a>
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <div class="logo-mark">CC</div>
+        <div>CALITOYCORP</div>
+      </div>
+      <nav class="nav">
+        <a href="#brands">Brands</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="admin/">Admin</a>
       </nav>
-      <a class="nav-cta" href="#investors">Investor relations <span aria-hidden="true">↗</span></a>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="eyebrow">An independent venture portfolio</div>
-          <h1>Build what matters.<br><em>Own what you create.</em></h1>
-          <p class="hero-copy">Calitoy is building across <strong>AI-native software, creator infrastructure, commerce, media and original intellectual property.</strong> Distinct businesses. Connected capabilities. A long-term commitment to creating things worth owning.</p>
-          <div class="hero-actions">
-            <a class="button" href="#portfolio">Explore the portfolio <span aria-hidden="true">↓</span></a>
-            <a class="button secondary" href="#investors">Investor conversations <span aria-hidden="true">↗</span></a>
-          </div>
-          <p class="hero-note">Founder-led · Multi-disciplinary · Built for durable ownership</p>
-        </div>
-        <div class="orbit" aria-label="Calitoy portfolio spanning software, creators, commerce, media and intellectual property">
-          <div class="orbit-core">CALITOY</div>
-          <span class="orbit-node node-a">SOFTWARE</span>
-          <span class="orbit-node node-b">COMMERCE</span>
-          <span class="orbit-node node-c">MEDIA + IP</span>
-          <span class="orbit-node node-d">CREATORS</span>
-          <span class="orbit-node node-e">SERVICES</span>
-        </div>
+  <section class="hero">
+    <h1>CalitoyCorp</h1>
+    <p class="hero-tagline">A portfolio of emotionally resonant brands. California crafted, globally worn.</p>
+    
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-value">5</div>
+        <div class="stat-label">Brands</div>
       </div>
-    </section>
-
-    <div class="signal-band">
-      <div class="wrap signal-inner">
-        <span>Independent brands</span>
-        <span>Shared capabilities</span>
-        <span>Original IP</span>
-        <span>Long-term ownership</span>
+      <div class="stat">
+        <div class="stat-value">25</div>
+        <div class="stat-label">Products</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">875</div>
+        <div class="stat-label">Variants</div>
       </div>
     </div>
+  </section>
 
-    <section id="thesis">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">The Calitoy thesis</div>
-          <h2>One vision.<br>Multiple ways to create value.</h2>
-          <p>Calitoy brings technology, creative production and commerce into one founder-led portfolio. Each venture keeps its own identity and customer promise while benefiting from disciplined creation, distribution and operating practices.</p>
+  <section class="brands" id="brands">
+    <div class="section-header">
+      <h2>Our Brands</h2>
+      <p>Each brand tells a different story. All speak the same truth.</p>
+    </div>
+    
+    <div class="brands-grid">
+      <div class="brand-card" onclick="window.location.href='brands/lovelouder/'">
+        <div class="brand-header lovelouder">
+          <div class="brand-icon">🌹</div>
+          <h3 class="brand-name">Love Louder</h3>
+          <p class="brand-tagline">Love Louder. Live Louder. Feel Louder.</p>
         </div>
-        <div class="thesis-grid">
-          <article class="thesis-card"><span class="number">01</span><h3>Build useful infrastructure</h3><p>Create software and systems that reduce friction for businesses, creators and customers.</p></article>
-          <article class="thesis-card"><span class="number">02</span><h3>Give creators leverage</h3><p>Turn creative capability into repeatable tools, services, products and distribution.</p></article>
-          <article class="thesis-card"><span class="number">03</span><h3>Own the value</h3><p>Develop proprietary brands, products and intellectual property with clear rights and boundaries.</p></article>
-          <article class="thesis-card"><span class="number">04</span><h3>Operate with discipline</h3><p>Use automation where it helps, with accountable decisions and human control where it matters.</p></article>
-          <article class="thesis-card"><span class="number">05</span><h3>Compound the portfolio</h3><p>Reinvest learning, capability and capital into ventures with independent paths to value.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="portfolio" class="portfolio-section">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">The portfolio</div>
-          <h2>A wider view of what we're building.</h2>
-          <p>Explore the portfolio by business area. The register separates documented destinations, development work, planned offerings and distinct businesses. A listing is not a claim that every feature or transaction is live, that every venture is legally owned by one entity, or that every project is consolidated for investment purposes.</p>
-        </div>
-        <div class="portfolio-toolbar">
-          <input class="search-box" id="portfolio-search" type="search" placeholder="Search products, brands and ventures…" aria-label="Search the portfolio">
-          <div class="filters" role="group" aria-label="Filter portfolio">
-            <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
-            <button class="filter" type="button" data-filter="software" aria-pressed="false">Software</button>
-            <button class="filter" type="button" data-filter="creator" aria-pressed="false">Creator tools</button>
-            <button class="filter" type="button" data-filter="commerce" aria-pressed="false">Commerce</button>
-            <button class="filter" type="button" data-filter="media" aria-pressed="false">Media</button>
-            <button class="filter" type="button" data-filter="ip" aria-pressed="false">Original IP</button>
-            <button class="filter" type="button" data-filter="services" aria-pressed="false">Services</button>
-            <button class="filter" type="button" data-filter="ventures" aria-pressed="false">Ventures</button>
+        <div class="brand-content">
+          <div class="brand-stats">
+            <div class="brand-stat"><span>5</span> Products</div>
+            <div class="brand-stat"><span>175</span> Variants</div>
           </div>
-        </div>
-        <div class="catalog-meta"><span id="portfolio-count" aria-live="polite">Portfolio directory</span><span>Stage labels are intentionally conservative.</span></div>
-        <div class="product-grid" id="product-grid"></div>
-        <div class="empty-state" id="empty-state">No matching portfolio entries. Try another search.</div>
-        <div class="portfolio-note"><strong>Portfolio integrity:</strong> Client work, third-party tools, private operating workspaces, founder-restricted projects and unclassified concepts are not represented as Calitoy-owned public products. Separate businesses retain their legal and operational boundaries. Restricted creative works are shown only at the level authorized for public disclosure.</div>
-      </div>
-    </section>
-
-    <section id="model">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">How value is created</div>
-          <h2>A repeatable venture-building loop.</h2>
-          <p>The portfolio is designed to turn insight into owned products, bring them to a defined audience, learn from real use and reinvest in what proves valuable.</p>
-        </div>
-        <div class="flywheel">
-          <article class="flywheel-card"><h3>Find the opportunity</h3><p>Identify a real customer problem, an underserved workflow or an original creative opportunity.</p></article>
-          <article class="flywheel-card"><h3>Build the asset</h3><p>Create the product, brand, service or intellectual property with clear ownership and purpose.</p></article>
-          <article class="flywheel-card"><h3>Reach the market</h3><p>Use focused brands, direct relationships, digital distribution and commerce to reach customers.</p></article>
-          <article class="flywheel-card"><h3>Improve and reinvest</h3><p>Use evidence and operating discipline to strengthen the venture and fund the next opportunity.</p></article>
-        </div>
-        <div class="revenue-grid" aria-label="Portfolio revenue models">
-          <div class="revenue-item"><span>Software</span>Subscriptions and licensing</div>
-          <div class="revenue-item"><span>Commerce</span>Direct product sales</div>
-          <div class="revenue-item"><span>Services</span>Projects and retainers</div>
-          <div class="revenue-item"><span>Media</span>Publishing and sponsorship</div>
-          <div class="revenue-item"><span>Intellectual property</span>Publishing and licensing</div>
-        </div>
-        <p class="hero-note">These are portfolio business models, not a representation that every revenue channel is currently active or producing revenue.</p>
-      </div>
-    </section>
-
-    <section id="privacy">
-      <div class="wrap">
-        <div class="privacy-panel">
-          <div>
-            <div class="eyebrow">Privacy is a business asset</div>
-            <h2>Show the vision.<br>Protect the value.</h2>
-            <p class="hero-copy">Calitoy's public presence is designed to communicate the portfolio without publishing the information that could put its people, customers or intellectual property at risk.</p>
+          <div class="brand-products">
+            <span class="product-tag">Tees</span>
+            <span class="product-tag">Hoodies</span>
+            <span class="product-tag">Accessories</span>
           </div>
-          <div class="privacy-list">
-            <div class="privacy-item"><b>✓</b><span>Public portfolio descriptions without private source code or credentials.</span></div>
-            <div class="privacy-item"><b>✓</b><span>Confidential financial, ownership and corporate records kept off public pages.</span></div>
-            <div class="privacy-item"><b>✓</b><span>Customer, merchant and personal information excluded from public materials.</span></div>
-            <div class="privacy-item"><b>✓</b><span>Unreleased creative work and detailed product plans disclosed only with authorization.</span></div>
-            <div class="privacy-item"><b>✓</b><span>Distinct product identities and access boundaries preserved across the portfolio.</span></div>
-            <div class="privacy-item"><b>✓</b><span>Investor diligence handled separately from the public marketing website.</span></div>
+          <a href="brands/lovelouder/" class="visit-btn">Visit Store →</a>
+        </div>
+      </div>
+      
+      <div class="brand-card" onclick="window.location.href='brands/kurced/'">
+        <div class="brand-header kurced">
+          <div class="brand-icon">🥀</div>
+          <h3 class="brand-name">Kurced</h3>
+          <p class="brand-tagline">Fall Louder. Rise Darker. Live Cursed.</p>
+        </div>
+        <div class="brand-content">
+          <div class="brand-stats">
+            <div class="brand-stat"><span>5</span> Products</div>
+            <div class="brand-stat"><span>175</span> Variants</div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="founder">
-      <div class="wrap founder">
-        <div class="founder-mark" aria-hidden="true"><span>C.</span></div>
-        <div class="founder-copy">
-          <div class="eyebrow">Founder-led</div>
-          <h2>Built at the intersection of technology and creativity.</h2>
-          <p>Joseph Calitoy is a founder, computer engineer, music producer and multidisciplinary creator. Calitoy reflects a hands-on approach to building: identify the opportunity, understand the craft, create the asset and develop a path to market.</p>
-          <p>The portfolio brings those disciplines together while preserving the identity, rights and operating needs of each venture.</p>
-          <div class="founder-links">
-            <a href="https://josephcalitoy.com/" target="_blank" rel="noopener noreferrer">Founder profile ↗</a>
-            <a href="https://xcalitoy.com/" target="_blank" rel="noopener noreferrer">Creative work ↗</a>
+          <div class="brand-products">
+            <span class="product-tag">Tees</span>
+            <span class="product-tag">Hoodies</span>
+            <span class="product-tag">Accessories</span>
           </div>
+          <a href="brands/kurced/" class="visit-btn">Visit Store →</a>
         </div>
       </div>
-    </section>
-
-    <section class="investor" id="investors">
-      <div class="wrap investor-inner">
-        <div>
-          <div class="eyebrow">Investor relations</div>
-          <h2>Interested in the long-term vision?</h2>
-          <p>Calitoy welcomes thoughtful conversations with aligned investors and strategic partners. Confidential diligence materials are not hosted on this public website and are shared only through a separately authorized process.</p>
+      
+      <div class="brand-card" onclick="window.location.href='brands/tarosyn/'">
+        <div class="brand-header tarosyn">
+          <div class="brand-icon">🌙</div>
+          <h3 class="brand-name">Tarosyn</h3>
+          <p class="brand-tagline">You're A Star. Design Your Destiny.</p>
         </div>
-        <a class="button" href="https://josephcalitoy.com/" target="_blank" rel="noopener noreferrer">Start a conversation <span aria-hidden="true">↗</span></a>
+        <div class="brand-content">
+          <div class="brand-stats">
+            <div class="brand-stat"><span>5</span> Products</div>
+            <div class="brand-stat"><span>175</span> Variants</div>
+          </div>
+          <div class="brand-products">
+            <span class="product-tag">Tees</span>
+            <span class="product-tag">Hoodies</span>
+            <span class="product-tag">Accessories</span>
+          </div>
+          <a href="brands/tarosyn/" class="visit-btn">Visit Store →</a>
+        </div>
       </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap footer-row">
-      <div>
-        <div class="footer-brand">CALITOY</div>
-        <div>Build what matters. Own what you create.</div>
+      
+      <div class="brand-card" onclick="window.location.href='brands/wickedyouth/'">
+        <div class="brand-header wickedyouth">
+          <div class="brand-icon">👑</div>
+          <h3 class="brand-name">Wicked Youth</h3>
+          <p class="brand-tagline">Create. Disrupt. Elevate.</p>
+        </div>
+        <div class="brand-content">
+          <div class="brand-stats">
+            <div class="brand-stat"><span>5</span> Products</div>
+            <div class="brand-stat"><span>175</span> Variants</div>
+          </div>
+          <div class="brand-products">
+            <span class="product-tag">Tees</span>
+            <span class="product-tag">Hoodies</span>
+            <span class="product-tag">Accessories</span>
+          </div>
+          <a href="brands/wickedyouth/" class="visit-btn">Visit Store →</a>
+        </div>
       </div>
-      <div class="footer-note">
-        <p>Portfolio descriptions and stage labels are informational and reflect the current portfolio register. Documented links do not independently verify current availability, payment processing, fulfillment, regulatory status or revenue.</p>
-        <p>This page contains no embedded advertising pixels, third-party analytics scripts or tracking widgets. Confidential diligence information is not published here.</p>
-        <p>Nothing on this website constitutes an offer to sell or a solicitation to buy securities. Any investment discussion is subject to appropriate documentation, eligibility review and legal advice.</p>
-      </div>
-      <div class="footer-links">
-        <a href="#top">Back to top ↑</a>
-        <a href="https://josephcalitoy.com/" target="_blank" rel="noopener noreferrer">Contact</a>
-        <a href="privacy.html">Privacy</a>
+      
+      <div class="brand-card" onclick="window.location.href='brands/endof8/'">
+        <div class="brand-header endof8">
+          <div class="brand-icon">🌊</div>
+          <h3 class="brand-name">Endof8</h3>
+          <p class="brand-tagline">Live Free. Ride Hard. End Of 8.</p>
+        </div>
+        <div class="brand-content">
+          <div class="brand-stats">
+            <div class="brand-stat"><span>5</span> Products</div>
+            <div class="brand-stat"><span>175</span> Variants</div>
+          </div>
+          <div class="brand-products">
+            <span class="product-tag">Tees</span>
+            <span class="product-tag">Hoodies</span>
+            <span class="product-tag">Accessories</span>
+          </div>
+          <a href="brands/endof8/" class="visit-btn">Visit Store →</a>
+        </div>
       </div>
     </div>
-  </footer>
+  </section>
+
+  <div class="admin-bar">
+    <a href="admin/">→ Manage Products in Admin Dashboard</a>
+  </div>
 
   <script>
-    const products = [
-      {name:"Calitoy Core",category:"software",description:"Executive operating system for missions, work records and accountable execution.",stage:"Production URL documented · live verification pending",url:"https://calitoycore.com/"},
-      {name:"Proprietary Venture Operations",category:"software",description:"Internal decision support, planning, execution and oversight practices designed to help the portfolio operate with accountability. Technical architecture remains private.",stage:"Internal capability · not a public product"},
-      {name:"Deliver.ip",category:"software",description:"Merchant-owned ordering websites and store operations: product catalogs, hours, incoming orders, financial summaries and Stripe Connect onboarding. Uber Direct dispatch is not yet configured.",stage:"Domain and HTTPS verified · payment activation pending",url:"https://delive.rip"},
-      {name:"Calitoy Content",category:"software",description:"SEO intelligence and content operations for businesses and brands.",stage:"Product documented · runtime recheck",url:"https://content.calitoy.com/"},
-      {name:"Calitoy Clone — Verified Self Clone (VSC)",category:"software",description:"Protect your image online. Use a verified self-clone to advertise your business and sell your own products, with identity verification, explicit consent, revocable permissions and safeguards against unauthorized use.",stage:"Product vision · safeguards and enforcement require verification",url:"https://clone.calitoy.com/"},
-      {name:"Tarosyn",category:"software",description:"A distinct consumer app for tarot, astrology, reflection and community. It retains its own brand, company and operating boundaries; it is shown for ecosystem context and is not represented as a consolidated Calitoy asset.",stage:"Separate operating business · not consolidated",url:"https://tarosyn.com/"},
-      {name:"Calitoy Stamp",category:"creator",description:"An artist-focused product family for creator websites, music tools, visual production and merchandise workflows.",stage:"Product family documented",url:"https://stamp.calitoy.com/"},
-      {name:"Stamp Website Creator",category:"creator",description:"Artist website creation with local preview and downloadable output. The documented flow does not itself publish a site or create accounts and subscriptions.",stage:"Preview / download workflow",url:"https://stamp.calitoy.com/#artist-setup"},
-      {name:"StemForge",category:"creator",description:"Standalone music stem-processing offering for creators and producers.",stage:"In development · endpoint unresolved"},
-      {name:"Stamp Mastering",category:"creator",description:"Standalone audio mastering offering within the Stamp family.",stage:"In development · endpoint unresolved"},
-      {name:"Calitoy Register",category:"creator",description:"New-voice registration and song-creation offering.",stage:"Early development · endpoint unresolved"},
-      {name:"MV Maker",category:"creator",description:"Music-video creation and production pipeline.",stage:"Endpoint documented · runtime unverified",url:"https://mvapp-calitoy.abacusai.cloud"},
-      {name:"Stamp Merch Engine",category:"creator",description:"Merchandise creation and operations for artists and creator brands.",stage:"Offering documented · commerce verification pending",url:"https://stamp.calitoy.com/#merch"},
-      {name:"Stamp Plus",category:"creator",description:"Planned bundle bringing together the six standalone Stamp offerings.",stage:"Bundle planned · checkout unverified"},
-      {name:"Stamp Extreme",category:"creator",description:"Planned Stamp Plus bundle with Calitoy Core; the products retain separate identities and architecture.",stage:"Bundle planned · entitlements unverified"},
-      {name:"Calitoy Merch",category:"commerce",description:"Official Calitoy merchandise storefront and direct-to-fan commerce.",stage:"Storefront documented · checkout unverified",url:"https://calitoy-merch.pages.dev/merch.html"},
-      {name:"Love Louder",category:"commerce",description:"Clothing and merchandise division with an uplifting journal and community-facing brand.",stage:"Source exists · domain routing needs review"},
-      {name:"Calitoy Wares",category:"commerce",description:"A broader merchandise marketplace direction. The current storefront source is narrower and presents gemstone jewelry.",stage:"Expansion planned · catalog scope evolving"},
-      {name:"Calitoy Muse",category:"commerce",description:"Premium evening wear and lingerie fashion brand.",stage:"Storefront documented · checkout unverified",url:"https://calitoymuse.com/"},
-      {name:"Calitoy Customs",category:"commerce",description:"Custom hand-built and hand-painted skateboard decks, original artwork and limited art prints.",stage:"Public route documented · order flow unverified",url:"https://xcalitoy.com/custom/"},
-      {name:"Calitoy Cues",category:"commerce",description:"C7 Series performance pool cues, developed as a distinct product line.",stage:"Prelaunch / prototype",url:"https://xcalitoy.com/cues/"},
-      {name:"Calitoy Skate",category:"commerce",description:"Custom skate-shoe initiative, separate from the hand-painted skateboard deck line.",stage:"Early concept · no public store"},
-      {name:"Wicked Youth Goods",category:"commerce",description:"Consumer brand for skin products and branded goods.",stage:"Website documented · inventory unverified",url:"https://wickedyouth.com/"},
-      {name:"Endof8",category:"commerce",description:"Ocean Beach merchandise and OB Lore brand.",stage:"Website documented · inventory unverified",url:"https://endof8.com/"},
-      {name:"Calitoy Media Network",category:"media",description:"A multi-property editorial publishing network with shared publishing infrastructure and distinct audience brands.",stage:"Network structure documented"},
-      {name:"Brushed Past",category:"media",description:"Art and artist stories.",stage:"Publication documented",url:"https://brushedpast.com/"},
-      {name:"Girl Next Up",category:"media",description:"Editorial publication highlighting women.",stage:"Page observed",url:"https://girlnextup.com/"},
-      {name:"Risen Today",category:"media",description:"Spirituality and faith publication.",stage:"Publication documented",url:"https://risentoday.com/"},
-      {name:"Spoof Daily",category:"media",description:"Satire and comedy publication.",stage:"Publication documented",url:"https://spoofdaily.com/"},
-      {name:"Opened Terminal",category:"media",description:"Technology and developer publication.",stage:"Page observed",url:"https://openedterminal.com/"},
-      {name:"Sound Mirror",category:"media",description:"Music, production and the craft behind sound.",stage:"Network property documented",url:"https://jos727.github.io/CTMN/sites/soundmirror/"},
-      {name:"Driftwood Today",category:"media",description:"Culture and a slower perspective on a fast world.",stage:"Network property documented",url:"https://jos727.github.io/CTMN/sites/driftwoodtoday/"},
-      {name:"Ink & Wire",category:"media",description:"Art, expression and creative culture.",stage:"Network property documented",url:"https://jos727.github.io/CTMN/sites/inkandwire/"},
-      {name:"Quiet Stack",category:"media",description:"Building, technology and thoughtful systems.",stage:"Network property documented",url:"https://jos727.github.io/CTMN/sites/quietstack/"},
-      {name:"Lunar Signal",category:"media",description:"Patterns, cycles and the stories people find in the sky.",stage:"Network property documented",url:"https://jos727.github.io/CTMN/sites/lunarsignal/"},
-      {name:"Street Pulse",category:"media",description:"Streetwear, style and culture.",stage:"Network property documented",url:"https://jos727.github.io/CTMN/sites/streetpulse/"},
-      {name:"Grounded Thread",category:"media",description:"Wellness, connection and everyday life.",stage:"Network property documented",url:"https://jos727.github.io/CTMN/sites/groundedthread/"},
-      {name:"Glitch Wave",category:"media",description:"Gaming, digital culture and creative experimentation.",stage:"Network property documented",url:"https://jos727.github.io/CTMN/sites/glitchwave/"},
-      {name:"Pocketfolio",category:"media",description:"Money, independent work and the people who make things.",stage:"Network property documented",url:"https://jos727.github.io/CTMN/sites/pocketfolio/"},
-      {name:"Side Street",category:"media",description:"Local culture and stories happening beyond the obvious.",stage:"Network property documented",url:"https://jos727.github.io/CTMN/sites/sidestreet/"},
-      {name:"Kalistoi / Comedy Empire",category:"media",description:"Rights-first comedy production and publishing platform.",stage:"Source documented · runtime recheck",url:"https://kalistoi.com/"},
-      {name:"Calitoy / Xcalitoy",category:"ip",description:"Music, lyrics, visuals, performances and the primary artist identity.",stage:"Artist site documented · access check restricted",url:"https://xcalitoy.com/"},
-      {name:"Kurced",category:"ip",description:"A separate music artist identity, song catalog, lyrics and merchandise.",stage:"Music project · site routing needs review"},
-      {name:"Desmus / D3SMVS",category:"ip",description:"A distinct music project within the Calitoy creative portfolio.",stage:"Artist route documented",url:"https://xcalitoy.com/desmu5"},
-      {name:"Love Harder — Secure USB Album",category:"ip",description:"An encrypted offline album package and desktop listening experience.",stage:"Build validation pending"},
-      {name:"Calitoy Art",category:"ip",description:"Artist portfolio doorway for visual artwork and original creative work.",stage:"Public route documented",url:"https://art.calitoy.com/"},
-      {name:"Malice P.D.",category:"ip",description:"Original graphic-novel project. The approved public presence is limited to its text-only holding page; artwork and manuscripts are not displayed.",stage:"Holding page only",url:"https://malicepd.calitoy.com/"},
-      {name:"Paper Boy",category:"ip",description:"Original novel with private print and Kindle production assets.",stage:"In development · release not verified"},
-      {name:"Wolf Moon: Eclipse",category:"ip",description:"Original illustrated novel and visual storytelling project.",stage:"In development · release not verified"},
-      {name:"Pause. Don't Kill Yourself — 727 Things You HAVE to Do First",category:"ip",description:"Published-book project with a documented Kindle listing; current listing availability has not been reverified.",stage:"Listing documented · availability recheck",url:"https://www.amazon.com/dp/B0HQ5KVQDW"},
-      {name:"Spider",category:"ip",description:"Original story and graphic-novel project.",stage:"Development · release state unresolved"},
-      {name:"Sammy, the Trashy Treasure",category:"ip",description:"Original creative production with story, script, audio and animation development.",stage:"Private development · no public release"},
-      {name:"Veteran Wellbeing — Original Book Project",category:"ip",description:"An original writing project focused on veteran wellbeing. Manuscript and editorial materials remain private.",stage:"Private development · not released"},
-      {name:"Joseph Calitoy — Author",category:"ip",description:"Author portfolio and literary access point.",stage:"Author doorway documented",url:"https://author.calitoy.com/"},
-      {name:"Joseph Calitoy — Consulting & Fractional Leadership",category:"services",description:"AI and technology consulting, digital security, founder and board advisory, acquisition strategy and emerging-technology strategy.",stage:"Public services page observed",url:"https://josephcalitoy.com/"},
-      {name:"Website & Application Services",category:"services",description:"Website, commerce, mobile application and ongoing digital-product services.",stage:"Service offering documented",url:"https://josephcalitoy.com/"},
-      {name:"Calitoy Agency",category:"services",description:"Creative and technology agency services for brands and businesses.",stage:"Agency destinations documented",url:"https://calitoy.org/"},
-      {name:"Calitoy Creative",category:"services",description:"Creative direction and production services.",stage:"Service destination documented",url:"https://creative.calitoy.com/"},
-      {name:"Calitoy Copy",category:"services",description:"Copywriting, brand voice and conversion-focused messaging.",stage:"Service destination documented",url:"https://copy.calitoy.com/"},
-      {name:"Calitoy Casting",category:"services",description:"Digital-twin and AI casting studio for creative production.",stage:"Service destination documented",url:"https://casting.calitoy.com/"},
-      {name:"Calitoy Media",category:"services",description:"Media production and creative campaign services, distinct from the editorial publishing network.",stage:"Service destination documented",url:"https://media.calitoy.com/"},
-      {name:"COMSEXT — Executive Secure Communications",category:"services",description:"Engagement-specific secure communications service for executives and travelers.",stage:"Service documented · availability unverified",url:"https://comsext.calitoy.com/"},
-      {name:"Calitoy Mobile Billboard",category:"services",description:"Custom-painted mobile advertising and local brand visibility.",stage:"Private sales workspace · public access unverified"},
-      {name:"CalitoyCamp",category:"services",description:"Education and mentoring venture.",stage:"Early venture · endpoint unresolved"},
-      {name:"Run2Play",category:"ventures",description:"Founder venture recorded in the portfolio. Product scope and commercial readiness remain under review.",stage:"Venture review",url:"https://run2play.app/"}
-    ];
-
-    const categoryNames = {
-      software: "Software & platforms",
-      creator: "Creator tools",
-      commerce: "Commerce & consumer",
-      media: "Media & publishing",
-      ip: "Original IP",
-      services: "Services & advisory",
-      ventures: "Ventures"
-    };
-    const grid = document.getElementById("product-grid");
-    const search = document.getElementById("portfolio-search");
-    const count = document.getElementById("portfolio-count");
-    const empty = document.getElementById("empty-state");
-    let activeCategory = "all";
-
-    function renderPortfolio() {
-      const query = search.value.trim().toLowerCase();
-      const matches = products.filter((item) => {
-        const categoryMatch = activeCategory === "all" || item.category === activeCategory;
-        const text = (item.name + " " + item.description + " " + item.stage + " " + categoryNames[item.category]).toLowerCase();
-        return categoryMatch && text.includes(query);
-      });
-      grid.replaceChildren();
-      matches.forEach((item) => {
-        const card = document.createElement("article");
-        card.className = "product-card";
-        const top = document.createElement("div");
-        top.className = "card-top";
-        const category = document.createElement("span");
-        category.className = "product-category";
-        category.textContent = categoryNames[item.category];
-        const stage = document.createElement("span");
-        stage.className = "stage";
-        stage.textContent = item.stage;
-        top.append(category, stage);
-        const title = document.createElement("h3");
-        title.textContent = item.name;
-        const description = document.createElement("p");
-        description.textContent = item.description;
-        card.append(top, title, description);
-        if (item.url) {
-          const link = document.createElement("a");
-          link.className = "card-link";
-          link.href = item.url;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.textContent = "Public destination ↗";
-          card.append(link);
-        }
-        grid.append(card);
-      });
-      count.textContent = matches.length + " portfolio entries shown";
-      empty.style.display = matches.length ? "none" : "block";
-    }
-
-    document.querySelectorAll("[data-filter]").forEach((button) => {
-      button.addEventListener("click", () => {
-        activeCategory = button.dataset.filter;
-        document.querySelectorAll("[data-filter]").forEach((other) => {
-          other.setAttribute("aria-pressed", String(other === button));
-        });
-        renderPortfolio();
+    // Animate stats on load
+    document.addEventListener('DOMContentLoaded', () => {
+      const stats = document.querySelectorAll('.stat-value');
+      stats.forEach(stat => {
+        const finalValue = stat.textContent;
+        stat.textContent = '0';
+        animateValue(stat, 0, parseInt(finalValue), 1000);
       });
     });
-    search.addEventListener("input", renderPortfolio);
-    renderPortfolio();
+    
+    function animateValue(element, start, end, duration) {
+      const range = end - start;
+      const increment = end > start ? 1 : -1;
+      const stepTime = Math.abs(Math.floor(duration / range));
+      let current = start;
+      
+      const timer = setInterval(() => {
+        current += increment;
+        element.textContent = current;
+        if (current === end) clearInterval(timer);
+      }, stepTime);
+    }
   </script>
 </body>
 </html>
