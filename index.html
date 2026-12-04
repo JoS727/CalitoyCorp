@@ -3,450 +3,196 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CalitoyCorp | Portfolio of Brands</title>
+  <title>Calitoy — Four Doors</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --black: #0A0A0A;
-      --white: #FFFFFF;
-      --gold: #C9A227;
-      --grey: #1A1A1A;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
-    
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    
+
     body {
       font-family: 'Inter', sans-serif;
-      background: var(--black);
-      color: var(--white);
-      line-height: 1.6;
-    }
-    
-    /* Header */
-    .header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      background: rgba(10,10,10,0.95);
-      backdrop-filter: blur(10px);
-      z-index: 1000;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-    
-    .header-content {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 1rem 2rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      font-family: 'Playfair Display', serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-    }
-    
-    .logo-mark {
-      width: 40px;
-      height: 40px;
-      border: 2px solid var(--white);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.875rem;
-    }
-    
-    .nav {
-      display: flex;
-      gap: 2rem;
-    }
-    
-    .nav a {
-      color: var(--white);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: color 0.3s;
-    }
-    
-    .nav a:hover { color: var(--gold); }
-    
-    /* Hero */
-    .hero {
+      background: #0a0a0a;
+      color: #ffffff;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 6rem 2rem;
-      background: linear-gradient(180deg, var(--black) 0%, var(--grey) 100%);
+      padding: 2rem;
     }
-    
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 4rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
+
+    .container {
+      max-width: 1200px;
+      width: 100%;
     }
-    
-    .hero-tagline {
-      font-size: 1.25rem;
-      color: rgba(255,255,255,0.6);
-      margin-bottom: 3rem;
-      max-width: 600px;
-    }
-    
-    .hero-stats {
-      display: flex;
-      gap: 4rem;
-      margin-bottom: 3rem;
-    }
-    
-    .stat {
-      text-align: center;
-    }
-    
-    .stat-value {
-      font-size: 3rem;
-      font-weight: 700;
-      color: var(--gold);
-    }
-    
-    .stat-label {
-      font-size: 0.875rem;
-      color: rgba(255,255,255,0.6);
-      text-transform: uppercase;
-      letter-spacing: 2px;
-    }
-    
-    /* Brands Grid */
-    .brands {
-      padding: 6rem 2rem;
-      max-width: 1400px;
-      margin: 0 auto;
-    }
-    
-    .section-header {
+
+    .header {
       text-align: center;
       margin-bottom: 4rem;
     }
-    
-    .section-header h2 {
+
+    .header h1 {
       font-family: 'Playfair Display', serif;
-      font-size: 3rem;
-      margin-bottom: 1rem;
+      font-size: clamp(2rem, 6vw, 4rem);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
     }
-    
-    .section-header p {
-      color: rgba(255,255,255,0.6);
+
+    .header p {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.6);
+      font-weight: 400;
     }
-    
-    .brands-grid {
+
+    .doors-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 2rem;
+      margin-bottom: 3rem;
     }
-    
-    .brand-card {
-      background: var(--grey);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 12px;
-      overflow: hidden;
-      transition: all 0.3s;
-      cursor: pointer;
-    }
-    
-    .brand-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--gold);
-    }
-    
-    .brand-header {
-      padding: 2rem;
+
+    .door {
       position: relative;
+      aspect-ratio: 1;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+      backdrop-filter: blur(10px);
     }
-    
-    .brand-header.lovelouder { background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); }
-    .brand-header.kurced { background: linear-gradient(135deg, #2d1b4e 0%, #1a1a1a 100%); }
-    .brand-header.tarosyn { background: linear-gradient(135deg, #1a1a2e 0%, #2d1b4e 100%); }
-    .brand-header.wickedyouth { background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); }
-    .brand-header.endof8 { background: linear-gradient(135deg, #1a1a1a 0%, #2d3436 100%); }
-    
-    .brand-icon {
-      font-size: 3rem;
-      margin-bottom: 1rem;
+
+    .door:hover {
+      border-color: rgba(255, 255, 255, 0.4);
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(255, 255, 255, 0.1);
     }
-    
-    .brand-name {
+
+    .door-icon {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.4s ease;
+    }
+
+    .door:hover .door-icon {
+      transform: scale(1.1);
+    }
+
+    .door-title {
       font-family: 'Playfair Display', serif;
       font-size: 1.75rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
     }
-    
-    .brand-tagline {
-      font-size: 0.875rem;
-      color: rgba(255,255,255,0.6);
+
+    .door-description {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.4;
     }
-    
-    .brand-content {
-      padding: 1.5rem 2rem;
+
+    .door:nth-child(1) {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(212, 175, 55, 0.02));
     }
-    
-    .brand-stats {
-      display: flex;
-      gap: 1.5rem;
-      margin-bottom: 1rem;
+
+    .door:nth-child(1):hover {
+      border-color: rgba(212, 175, 55, 0.5);
+      box-shadow: 0 20px 60px rgba(212, 175, 55, 0.15);
     }
-    
-    .brand-stat {
-      font-size: 0.75rem;
-      color: rgba(255,255,255,0.5);
+
+    .door:nth-child(2) {
+      background: linear-gradient(135deg, rgba(213, 106, 155, 0.08), rgba(213, 106, 155, 0.02));
     }
-    
-    .brand-stat span {
-      color: var(--white);
-      font-weight: 600;
+
+    .door:nth-child(2):hover {
+      border-color: rgba(213, 106, 155, 0.5);
+      box-shadow: 0 20px 60px rgba(213, 106, 155, 0.15);
     }
-    
-    .brand-products {
-      display: flex;
-      gap: 0.5rem;
-      margin-bottom: 1.5rem;
+
+    .door:nth-child(3) {
+      background: linear-gradient(135deg, rgba(82, 196, 160, 0.08), rgba(82, 196, 160, 0.02));
     }
-    
-    .product-tag {
-      padding: 0.25rem 0.5rem;
-      background: rgba(255,255,255,0.1);
-      border-radius: 4px;
-      font-size: 0.75rem;
+
+    .door:nth-child(3):hover {
+      border-color: rgba(82, 196, 160, 0.5);
+      box-shadow: 0 20px 60px rgba(82, 196, 160, 0.15);
     }
-    
-    .visit-btn {
-      display: block;
-      width: 100%;
-      padding: 1rem;
-      background: transparent;
-      border: 1px solid rgba(255,255,255,0.2);
-      color: var(--white);
-      text-align: center;
-      text-decoration: none;
-      border-radius: 6px;
-      font-weight: 600;
-      transition: all 0.3s;
+
+    .door:nth-child(4) {
+      background: linear-gradient(135deg, rgba(255, 193, 7, 0.08), rgba(255, 193, 7, 0.02));
     }
-    
-    .visit-btn:hover {
-      background: var(--gold);
-      color: var(--black);
-      border-color: var(--gold);
+
+    .door:nth-child(4):hover {
+      border-color: rgba(255, 193, 7, 0.5);
+      box-shadow: 0 20px 60px rgba(255, 193, 7, 0.15);
     }
-    
-    /* Admin Link */
-    .admin-bar {
-      background: var(--grey);
-      border-top: 1px solid rgba(255,255,255,0.1);
-      padding: 1rem 2rem;
-      text-align: center;
-    }
-    
-    .admin-bar a {
-      color: var(--gold);
-      text-decoration: none;
-      font-weight: 600;
-    }
-    
-    .admin-bar a:hover {
-      text-decoration: underline;
-    }
-    
+
     @media (max-width: 768px) {
-      .hero h1 { font-size: 2.5rem; }
-      .hero-stats { flex-direction: column; gap: 2rem; }
-      .brands-grid { grid-template-columns: 1fr; }
-      .nav { display: none; }
+      .doors-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .header {
+        margin-bottom: 2rem;
+      }
+
+      .door-title {
+        font-size: 1.5rem;
+      }
+
+      .door-icon {
+        font-size: 3rem;
+      }
     }
   </style>
 </head>
 <body>
-  <header class="header">
-    <div class="header-content">
-      <div class="logo">
-        <div class="logo-mark">CC</div>
-        <div>CALITOYCORP</div>
-      </div>
-      <nav class="nav">
-        <a href="#brands">Brands</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-        <a href="admin/">Admin</a>
-      </nav>
+  <div class="container">
+    <div class="header">
+      <h1>Calitoy</h1>
+      <p>Choose your door</p>
     </div>
-  </header>
 
-  <section class="hero">
-    <h1>CalitoyCorp</h1>
-    <p class="hero-tagline">A portfolio of emotionally resonant brands. California crafted, globally worn.</p>
-    
-    <div class="hero-stats">
-      <div class="stat">
-        <div class="stat-value">5</div>
-        <div class="stat-label">Brands</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value">25</div>
-        <div class="stat-label">Products</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value">875</div>
-        <div class="stat-label">Variants</div>
-      </div>
-    </div>
-  </section>
+    <div class="doors-grid">
+      <a href="https://calitoy.org" class="door" title="Visit Calitoy.org">
+        <div class="door-icon">🏢</div>
+        <div class="door-title">Calitoy.org</div>
+        <div class="door-description">The Agency</div>
+      </a>
 
-  <section class="brands" id="brands">
-    <div class="section-header">
-      <h2>Our Brands</h2>
-      <p>Each brand tells a different story. All speak the same truth.</p>
-    </div>
-    
-    <div class="brands-grid">
-      <div class="brand-card" onclick="window.location.href='brands/lovelouder/'">
-        <div class="brand-header lovelouder">
-          <div class="brand-icon">🌹</div>
-          <h3 class="brand-name">Love Louder</h3>
-          <p class="brand-tagline">Love Louder. Live Louder. Feel Louder.</p>
-        </div>
-        <div class="brand-content">
-          <div class="brand-stats">
-            <div class="brand-stat"><span>5</span> Products</div>
-            <div class="brand-stat"><span>175</span> Variants</div>
-          </div>
-          <div class="brand-products">
-            <span class="product-tag">Tees</span>
-            <span class="product-tag">Hoodies</span>
-            <span class="product-tag">Accessories</span>
-          </div>
-          <a href="brands/lovelouder/" class="visit-btn">Visit Store →</a>
-        </div>
-      </div>
-      
-      <div class="brand-card" onclick="window.location.href='brands/kurced/'">
-        <div class="brand-header kurced">
-          <div class="brand-icon">🥀</div>
-          <h3 class="brand-name">Kurced</h3>
-          <p class="brand-tagline">Fall Louder. Rise Darker. Live Cursed.</p>
-        </div>
-        <div class="brand-content">
-          <div class="brand-stats">
-            <div class="brand-stat"><span>5</span> Products</div>
-            <div class="brand-stat"><span>175</span> Variants</div>
-          </div>
-          <div class="brand-products">
-            <span class="product-tag">Tees</span>
-            <span class="product-tag">Hoodies</span>
-            <span class="product-tag">Accessories</span>
-          </div>
-          <a href="brands/kurced/" class="visit-btn">Visit Store →</a>
-        </div>
-      </div>
-      
-      <div class="brand-card" onclick="window.location.href='brands/tarosyn/'">
-        <div class="brand-header tarosyn">
-          <div class="brand-icon">🌙</div>
-          <h3 class="brand-name">Tarosyn</h3>
-          <p class="brand-tagline">You're A Star. Design Your Destiny.</p>
-        </div>
-        <div class="brand-content">
-          <div class="brand-stats">
-            <div class="brand-stat"><span>5</span> Products</div>
-            <div class="brand-stat"><span>175</span> Variants</div>
-          </div>
-          <div class="brand-products">
-            <span class="product-tag">Tees</span>
-            <span class="product-tag">Hoodies</span>
-            <span class="product-tag">Accessories</span>
-          </div>
-          <a href="brands/tarosyn/" class="visit-btn">Visit Store →</a>
-        </div>
-      </div>
-      
-      <div class="brand-card" onclick="window.location.href='brands/wickedyouth/'">
-        <div class="brand-header wickedyouth">
-          <div class="brand-icon">👑</div>
-          <h3 class="brand-name">Wicked Youth</h3>
-          <p class="brand-tagline">Create. Disrupt. Elevate.</p>
-        </div>
-        <div class="brand-content">
-          <div class="brand-stats">
-            <div class="brand-stat"><span>5</span> Products</div>
-            <div class="brand-stat"><span>175</span> Variants</div>
-          </div>
-          <div class="brand-products">
-            <span class="product-tag">Tees</span>
-            <span class="product-tag">Hoodies</span>
-            <span class="product-tag">Accessories</span>
-          </div>
-          <a href="brands/wickedyouth/" class="visit-btn">Visit Store →</a>
-        </div>
-      </div>
-      
-      <div class="brand-card" onclick="window.location.href='brands/endof8/'">
-        <div class="brand-header endof8">
-          <div class="brand-icon">🌊</div>
-          <h3 class="brand-name">Endof8</h3>
-          <p class="brand-tagline">Live Free. Ride Hard. End Of 8.</p>
-        </div>
-        <div class="brand-content">
-          <div class="brand-stats">
-            <div class="brand-stat"><span>5</span> Products</div>
-            <div class="brand-stat"><span>175</span> Variants</div>
-          </div>
-          <div class="brand-products">
-            <span class="product-tag">Tees</span>
-            <span class="product-tag">Hoodies</span>
-            <span class="product-tag">Accessories</span>
-          </div>
-          <a href="brands/endof8/" class="visit-btn">Visit Store →</a>
-        </div>
-      </div>
-    </div>
-  </section>
+      <a href="https://xcalitoy.com" class="door" title="Visit XCalitoy">
+        <div class="door-icon">🎨</div>
+        <div class="door-title">XCalitoy</div>
+        <div class="door-description">Creative Work</div>
+      </a>
 
-  <div class="admin-bar">
-    <a href="admin/">→ Manage Products in Admin Dashboard</a>
+      <a href="https://josephcalitoy.com" class="door" title="Visit Joseph Calitoy">
+        <div class="door-icon">👤</div>
+        <div class="door-title">Joseph Calitoy</div>
+        <div class="door-description">Founder Profile</div>
+      </a>
+
+      <a href="https://author.calitoy.com" class="door" title="Visit Author Calitoy">
+        <div class="door-icon">📚</div>
+        <div class="door-title">Author</div>
+        <div class="door-description">Writing & Books</div>
+      </a>
+    </div>
   </div>
-
-  <script>
-    // Animate stats on load
-    document.addEventListener('DOMContentLoaded', () => {
-      const stats = document.querySelectorAll('.stat-value');
-      stats.forEach(stat => {
-        const finalValue = stat.textContent;
-        stat.textContent = '0';
-        animateValue(stat, 0, parseInt(finalValue), 1000);
-      });
-    });
-    
-    function animateValue(element, start, end, duration) {
-      const range = end - start;
-      const increment = end > start ? 1 : -1;
-      const stepTime = Math.abs(Math.floor(duration / range));
-      let current = start;
-      
-      const timer = setInterval(() => {
-        current += increment;
-        element.textContent = current;
-        if (current === end) clearInterval(timer);
-      }, stepTime);
-    }
-  </script>
 </body>
 </html>
